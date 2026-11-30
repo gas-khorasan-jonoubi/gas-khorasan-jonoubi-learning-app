@@ -36,18 +36,6 @@ Uint8List _prepareBillOcrImage(Map<String, Object> input) {
   return Uint8List.fromList(img.encodeJpg(resized, quality: 86));
 }
 
-bool _isPlausiblePersianNameCandidate(String value) {
-  final persianLetters = RegExp(r'[\u0600-\u06FF]');
-  final letters = persianLetters.allMatches(value).length;
-  final digits = RegExp(r'[0-9۰-۹٠-٩]').allMatches(value).length;
-  final words = value
-      .split(RegExp(r'\s+'))
-      .where((word) => persianLetters.hasMatch(word))
-      .toList(growable: false);
-  return letters >= 4 && digits <= 2 && words.length >= 2 &&
-      words.every((word) => persianLetters.allMatches(word).length >= 2);
-}
-
 class _ThousandsSeparatorInputFormatter extends TextInputFormatter {
   String _group(String digits) {
     if (digits.isEmpty) return '';
@@ -378,14 +366,7 @@ class _BillSharePageState extends State<BillSharePage> {
               maxDigits: maxDigits,
               exactDigits: mobile ? 11 : null,
             )
-          : rawLines
-              .map((line) => line.replaceFirst(
-                    RegExp(r'^[\s0-9۰-۹٠-٩|،,.)ـ-]+'),
-                    '',
-                  ).trim())
-              .where(_isPlausiblePersianNameCandidate)
-              .take(6)
-              .toList(growable: false);
+          : BillOcrParser.persianNameCandidates(recognized);
       if (lines.isEmpty && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
