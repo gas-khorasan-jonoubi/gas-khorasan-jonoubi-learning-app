@@ -92,7 +92,7 @@ class BillOcrParser {
           .toList(growable: false);
       final letterCount = persianLetters.allMatches(line).length;
       if (letterCount < 4 || words.length < 2 ||
-          words.any((word) => persianLetters.allMatches(word).length < 2)) {
+          words.any((word) => persianLetters.allMatches(word).length < 3)) {
         continue;
       }
       final normalized = line.replaceAll(RegExp(r'\s+'), ' ');
