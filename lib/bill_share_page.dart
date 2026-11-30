@@ -313,7 +313,6 @@ class _BillSharePageState extends State<BillSharePage> {
               itemCount: rows.length,
               separatorBuilder: (_, __) => const Divider(height: 1),
               itemBuilder: (context, index) {
-                final row = rows[index];
                 return ListTile(
                   enabled: index != 0,
                   leading: CircleAvatar(child: Text('${index}')),
