@@ -499,16 +499,16 @@ class _BillSharePageState extends State<BillSharePage> {
         maxWidth: 2400,
         maxHeight: 1200,
         compressQuality: 95,
-        // Match the wide horizontal crop frame shown in the approved sample:
-        // approximately 3:1 (the rectangle around «روستای سمبا»).
-        aspectRatio: const CropAspectRatio(ratioX: 3, ratioY: 1),
+        // Match the user's approved single-row crop frame (about 3.17:1).
+        // Keep the frame fixed so it cannot expand into neighbouring rows.
+        aspectRatio: const CropAspectRatio(ratioX: 317, ratioY: 100),
         uiSettings: [
           AndroidUiSettings(
             toolbarTitle: 'برش محدوده $label',
             toolbarColor: _billNavy,
             toolbarWidgetColor: Colors.white,
             lockAspectRatio: true,
-            freeStyleCropEnabled: true,
+            freeStyleCropEnabled: false,
             showCropGrid: true,
           ),
         ],
