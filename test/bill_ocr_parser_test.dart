@@ -38,6 +38,28 @@ void main() {
       );
     });
 
+
+    test('keeps plausible Persian full names and rejects OCR numeric noise', () {
+      expect(
+        BillOcrParser.persianNameCandidates(
+          '4 طاهره نادریان\n010008\nمدای بط\n۶ بت | ووو ۹۷۰\n'
+          '012000\nاسعد مناد و ۰۰\n'
+          '۲ محمود نادری',
+        ),
+        ['طاهره نادریان', 'محمود نادری'],
+      );
+    });
+
+    test('limits and de-duplicates Persian name candidates', () {
+      expect(
+        BillOcrParser.persianNameCandidates(
+          'علی محمدی\nعلی محمدی\nرضا رضایی\nمینا کریمی\nحسن احمدی\n'
+          'سارا اکبری\nمهدی حسینی\nنرگس جعفری',
+        ),
+        hasLength(6),
+      );
+    });
+
     test('normalizes Iranian mobile numbers from international formats', () {
       expect(BillOcrParser.normalizeIranianMobile('+989123456789'), '09123456789');
       expect(BillOcrParser.normalizeIranianMobile('00989123456789'), '09123456789');
