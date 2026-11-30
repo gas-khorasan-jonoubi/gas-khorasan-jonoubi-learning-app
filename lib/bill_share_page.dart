@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
@@ -350,11 +349,6 @@ class _BillSharePageState extends State<BillSharePage> {
         ),
       ).timeout(const Duration(seconds: 15));
       if (!mounted) return;
-      final rawLines = recognized
-          .split(String.fromCharCode(10))
-          .map((line) => line.replaceAll(String.fromCharCode(13), ''))
-          .map((line) => line.trim())
-          .where((line) => line.isNotEmpty);
       // Never turn Latin hallucinations into digits by stripping letters.
       // IDs need plausible digit runs; mobile numbers must be exactly 11.
       final minDigits = mobile ? 11 : (periods ? 1 : (numericOnly || rialAmount ? 5 : 1));
