@@ -12,6 +12,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:tesseract_ocr/tesseract_ocr.dart';
 import 'package:tesseract_ocr/ocr_engine_config.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:share_plus/share_plus.dart';
@@ -21,6 +22,19 @@ import 'package:url_launcher/url_launcher.dart';
 const _billNavy = Color(0xFF123B66);
 const _billYellow = Color(0xFFFFD54F);
 const _archiveKey = 'scanned_bill_archive_v1';
+
+// CPU-heavy image decoding/resizing must not run on Flutter's UI isolate.
+Uint8List _prepareBillOcrImage(Map<String, Object> input) {
+  final bytes = input['bytes'] as Uint8List;
+  final targetWidth = input['targetWidth'] as int;
+  final decoded = img.decodeImage(bytes);
+  if (decoded == null) throw StateError('تصویر قابل خواندن نیست.');
+  final oriented = img.bakeOrientation(decoded);
+  final resized = oriented.width == targetWidth
+      ? oriented
+      : img.copyResize(oriented, width: targetWidth, interpolation: img.Interpolation.cubic);
+  return Uint8List.fromList(img.encodeJpg(resized, quality: 86));
+}
 
 class _ThousandsSeparatorInputFormatter extends TextInputFormatter {
   String _group(String digits) {
@@ -300,11 +314,9 @@ class _BillSharePageState extends State<BillSharePage> {
               separatorBuilder: (_, __) => const Divider(height: 1),
               itemBuilder: (context, index) {
                 final row = rows[index];
-                final crop = img.copyCrop(decoded, x: 0, y: row.top, width: decoded.width, height: row.height);
-                final preview = Uint8List.fromList(img.encodeJpg(crop, quality: 75));
                 return ListTile(
                   enabled: index != 0,
-                  leading: SizedBox(width: 100, height: 52, child: Image.memory(preview, fit: BoxFit.contain)),
+                  leading: CircleAvatar(child: Text('${index}')),
                   title: Text(index == 0 ? 'سربرگ جدول' : 'ردیف مشترک ${index}'),
                   subtitle: Text(index == 0 ? 'عنوان ستون‌ها؛ این مورد را انتخاب نکنید' : 'برای انتخاب این مشترک لمس کنید'),
                   onTap: index == 0 ? null : () => Navigator.of(dialogContext).pop(index),
@@ -455,27 +467,21 @@ class _BillSharePageState extends State<BillSharePage> {
       setState(() => _busy = true);
       // Normalize orientation and enlarge small field crops. OCR on a tiny
       // crop often returns no text even when the source image is readable.
-      final sourceImage = img.decodeImage(await File(cropped.path).readAsBytes());
-      if (sourceImage == null) {
-        throw StateError('تصویر برش‌خورده قابل خواندن نیست.');
-      }
-      final orientedImage = img.bakeOrientation(sourceImage);
       final isNumeric = numericOnly || mobile || rialAmount || periods;
-      // Keep every OCR input within a predictable size. Previously large
-      // camera crops bypassed the upscale-only branch and could stall phones.
-      final targetWidth = isNumeric ? 1100 : 1400;
-      final ocrImage = orientedImage.width == targetWidth
-          ? orientedImage
-          : img.copyResize(
-              orientedImage,
-              width: targetWidth,
-              interpolation: img.Interpolation.cubic,
-            );
+      // Keep OCR preprocessing off the UI isolate so large camera images do
+      // not freeze the form or trigger Android's Application Not Responding dialog.
+      final targetWidth = isNumeric ? 1000 : 1200;
+      final sourceBytes = await File(cropped.path).readAsBytes();
+      final preparedBytes = await compute(_prepareBillOcrImage, <String, Object>{
+        'bytes': sourceBytes,
+        'targetWidth': targetWidth,
+      });
+      if (!mounted) return;
       final tempDirectory = await getTemporaryDirectory();
       final ocrFile = File(
         '${tempDirectory.path}/field_ocr_${DateTime.now().microsecondsSinceEpoch}.jpg',
       );
-      await ocrFile.writeAsBytes(img.encodeJpg(ocrImage, quality: 88), flush: true);
+      await ocrFile.writeAsBytes(preparedBytes, flush: true);
       final recognized = await TesseractOcr.extractText(
         ocrFile.path,
         config: OCRConfig(
