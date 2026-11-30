@@ -72,6 +72,36 @@ class BillOcrParser {
     }
     return candidates.toList(growable: false);
   }
+
+  /// Keep likely Persian full-name OCR lines and discard serial-number noise.
+  /// The bill form expects a first and last name, so candidates need at least
+  /// two Persian words; leading row numbers are stripped before validation.
+  static List<String> persianNameCandidates(String rawText, {int limit = 6}) {
+    final persianLetters = RegExp(r'[\u0600-\u06FF]');
+    final digits = RegExp(r'[0-9۰-۹٠-٩]');
+    final candidates = <String>[];
+    final seen = <String>{};
+    for (final rawLine in rawText.split(RegExp(r'[\r\n]+'))) {
+      final line = rawLine
+          .replaceFirst(RegExp(r'^[\s0-9۰-۹٠-٩|،,.)ـ-]+'), '')
+          .trim();
+      if (line.isEmpty || digits.allMatches(line).length > 2) continue;
+      final words = line
+          .split(RegExp(r'\s+'))
+          .where((word) => persianLetters.hasMatch(word))
+          .toList(growable: false);
+      final letterCount = persianLetters.allMatches(line).length;
+      if (letterCount < 4 || words.length < 2 ||
+          words.any((word) => persianLetters.allMatches(word).length < 2)) {
+        continue;
+      }
+      final normalized = line.replaceAll(RegExp(r'\s+'), ' ');
+      if (seen.add(normalized)) candidates.add(normalized);
+      if (candidates.length >= limit) break;
+    }
+    return candidates;
+  }
+
   static String normalizeIranianMobile(String value) {
     var digits = normalizeDigits(value).replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.startsWith('0098')) {
