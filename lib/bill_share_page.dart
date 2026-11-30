@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
-import 'bill_row_detector.dart';
 
 import 'bill_ocr_parser.dart';
 
@@ -35,64 +34,6 @@ Uint8List _prepareBillOcrImage(Map<String, Object> input) {
       ? oriented
       : img.copyResize(oriented, width: targetWidth, interpolation: img.Interpolation.cubic);
   return Uint8List.fromList(img.encodeJpg(resized, quality: 86));
-}
-
-// Detect table rows on a worker isolate; decoding a full camera photo on the
-// UI isolate can freeze older Android phones.
-Map<String, Object> _analyzeBillSheet(Uint8List bytes) {
-  final decoded = img.decodeImage(bytes);
-  if (decoded == null) throw StateError('تصویر برگه قابل خواندن نیست.');
-  final rows = BillRowDetector.detect(bytes);
-  return <String, Object>{
-    'width': decoded.width,
-    'height': decoded.height,
-    'rows': rows.map((row) => <int>[row.top, row.bottom]).toList(),
-  };
-}
-
-// Crop and upscale the six required columns in one worker task. The balance
-// column is intentionally absent from this map.
-Map<String, Uint8List> _prepareBillRowCells(Map<String, Object> input) {
-  final bytes = input['bytes'] as Uint8List;
-  final width = input['width'] as int;
-  final height = input['height'] as int;
-  final top = input['top'] as int;
-  final bottom = input['bottom'] as int;
-  final decoded = img.decodeImage(bytes);
-  if (decoded == null) throw StateError('تصویر برگه قابل خواندن نیست.');
-  final safeTop = (top + 2).clamp(0, height - 1).toInt();
-  final safeBottom = (bottom - 2).clamp(safeTop + 1, height).toInt();
-  const columns = <String, List<double>>{
-    'name': [0.861, 0.982],
-    'billId': [0.649, 0.789],
-    'mobile': [0.531, 0.648],
-    'paymentId': [0.283, 0.402],
-    'amount': [0.173, 0.282],
-    'periods': [0.030, 0.067],
-  };
-  final prepared = <String, Uint8List>{};
-  for (final entry in columns.entries) {
-    final left = (width * entry.value[0]).round().clamp(0, width - 1).toInt();
-    final right = (width * entry.value[1]).round().clamp(left + 1, width).toInt();
-    final padding = entry.key == 'name' ? 8 : 0;
-    final cellTop = (safeTop - padding).clamp(0, height - 1).toInt();
-    final cellBottom = (safeBottom + padding).clamp(cellTop + 1, height).toInt();
-    final cell = img.copyCrop(
-      decoded,
-      x: left + 1 < right ? left + 1 : left,
-      y: cellTop,
-      width: right - left > 2 ? right - left - 2 : right - left,
-      height: cellBottom - cellTop,
-    );
-    final scale = entry.key == 'name' ? 3 : 2;
-    final enlarged = img.copyResize(
-      cell,
-      width: cell.width * scale,
-      interpolation: img.Interpolation.cubic,
-    );
-    prepared[entry.key] = Uint8List.fromList(img.encodeJpg(enlarged, quality: 92));
-  }
-  return prepared;
 }
 
 class _ThousandsSeparatorInputFormatter extends TextInputFormatter {
@@ -341,142 +282,6 @@ class _BillSharePageState extends State<BillSharePage> {
     }
   }
 
-
-  Future<void> _scanBillRowWithOcr() async {
-    if (_busy) return;
-    try {
-      final photo = await ImagePicker().pickImage(
-        source: ImageSource.camera,
-        imageQuality: 90,
-        maxWidth: 2600,
-        preferredCameraDevice: CameraDevice.rear,
-      );
-      if (photo == null || !mounted) return;
-
-      setState(() => _busy = true);
-      final bytes = await File(photo.path).readAsBytes();
-      final analysis = await compute(_analyzeBillSheet, bytes);
-      if (!mounted) return;
-      final width = analysis['width'] as int;
-      final height = analysis['height'] as int;
-      final rowPairs = (analysis['rows'] as List)
-          .cast<List>()
-          .map((pair) => BillRowBounds(top: pair[0] as int, bottom: pair[1] as int))
-          .toList(growable: false);
-      if (rowPairs.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('خطوط جدول به‌وضوح تشخیص داده نشد؛ عکس را صاف، کامل و با نور مناسب بگیرید یا از اسکن تکی فیلدها استفاده کنید.')),
-        );
-        return;
-      }
-
-      final selectedIndex = await showDialog<int>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text('انتخاب ردیف قبض (${rowPairs.length} ردیف تشخیص داده شد)'),
-          content: SizedBox(
-            width: 380,
-            height: 420,
-            child: ListView.separated(
-              itemCount: rowPairs.length,
-              separatorBuilder: (_, __) => const Divider(height: 1),
-              itemBuilder: (context, index) => ListTile(
-                enabled: index != 0,
-                leading: CircleAvatar(child: Text('${index}')),
-                title: Text(index == 0 ? 'سربرگ جدول' : 'ردیف مشترک ${index}'),
-                subtitle: Text(index == 0 ? 'عنوان ستون‌ها؛ این مورد را انتخاب نکنید' : 'برای انتخاب این مشترک لمس کنید'),
-                onTap: index == 0 ? null : () => Navigator.of(dialogContext).pop(index),
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: const Text('انصراف')),
-          ],
-        ),
-      );
-      if (selectedIndex == null || !mounted) return;
-
-      final selectedRow = rowPairs[selectedIndex];
-      final cells = await compute(_prepareBillRowCells, <String, Object>{
-        'bytes': bytes,
-        'width': width,
-        'height': height,
-        'top': selectedRow.top,
-        'bottom': selectedRow.bottom,
-      });
-      if (!mounted) return;
-
-      final directory = await getTemporaryDirectory();
-      final recognized = <String, String>{};
-      const ocrOrder = <String>['name', 'billId', 'mobile', 'paymentId', 'amount', 'periods'];
-      for (final key in ocrOrder) {
-        final cellBytes = cells[key];
-        if (cellBytes == null) {
-          recognized[key] = '';
-          continue;
-        }
-        final cellFile = File(
-          '${directory.path}/bill_${key}_${DateTime.now().microsecondsSinceEpoch}.jpg',
-        );
-        await cellFile.writeAsBytes(cellBytes, flush: true);
-        final isName = key == 'name';
-        final raw = await TesseractOcr.extractText(
-          cellFile.path,
-          config: OCRConfig(
-            language: isName ? 'fas' : 'eng',
-            engine: OCREngine.tesseract,
-            options: {
-              'preserve_interword_spaces': '1',
-              'tessedit_pageseg_mode': isName ? '6' : '7',
-              if (!isName) 'tessedit_char_whitelist': '0123456789',
-            },
-          ),
-        ).timeout(
-          const Duration(seconds: 15),
-          onTimeout: () => '',
-        );
-        recognized[key] = raw;
-        try {
-          if (await cellFile.exists()) await cellFile.delete();
-        } catch (_) {}
-        if (!mounted) return;
-      }
-
-      final values = <String, String>{
-        'name': (recognized['name'] ?? '').replaceAll(RegExp(r'[\r\n]+'), ' ').trim(),
-        'billId': (recognized['billId'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩]'), ''),
-        'mobile': (recognized['mobile'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩+()]'), '').trim(),
-        'paymentId': (recognized['paymentId'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩]'), ''),
-        'amount': (recognized['amount'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩]'), ''),
-        'periods': (recognized['periods'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩]'), ''),
-      };
-      final normalizedMobile = _normalizeIranianMobile(values['mobile'] ?? '');
-      _name.text = values['name'] ?? '';
-      _billId.text = BillOcrParser.normalizeDigits(values['billId'] ?? '');
-      _paymentId.text = BillOcrParser.normalizeDigits(values['paymentId'] ?? '');
-      _amount.text = BillOcrParser.formatRial(values['amount'] ?? '');
-      _periods.text = BillOcrParser.normalizeDigits(values['periods'] ?? '');
-      _mobile.text = BillOcrParser.isValidIranianMobile(normalizedMobile) ? normalizedMobile : '';
-      for (final controller in [_name, _billId, _paymentId, _amount, _periods, _mobile]) {
-        controller.selection = TextSelection.collapsed(offset: controller.text.length);
-      }
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('خواندن ردیف تمام شد؛ اطلاعات را در فرم بررسی و اصلاح کنید.')),
-        );
-      }
-    } catch (error, stackTrace) {
-      debugPrint('Bill row OCR failed: $error\\n$stackTrace');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('اسکن ردیف کامل نشد؛ عکس واضح‌تر بگیرید و دوباره تلاش کنید.')),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
 
   Future<void> _scanFieldWithOcr(
     String label,
@@ -881,11 +686,6 @@ class _BillSharePageState extends State<BillSharePage> {
           ]),
         ),
         const SizedBox(height: 14),
-        OutlinedButton.icon(
-          onPressed: _busy ? null : _scanBillRowWithOcr,
-          icon: const Icon(Icons.document_scanner_outlined),
-          label: const Text('اسکن برگه و انتخاب ردیف موردنظر'),
-        ),
         if (_busy) const Padding(
           padding: EdgeInsets.all(12),
           child: Center(child: CircularProgressIndicator()),
