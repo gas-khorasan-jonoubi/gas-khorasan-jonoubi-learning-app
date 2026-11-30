@@ -443,7 +443,7 @@ class _BillSharePageState extends State<BillSharePage> {
       }
 
       final values = <String, String>{
-        'name': (recognized['name'] ?? '').replaceAll(RegExp(r'[\\r\\n]+'), ' ').trim(),
+        'name': (recognized['name'] ?? '').replaceAll(RegExp(r'[\r\n]+'), ' ').trim(),
         'billId': (recognized['billId'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩]'), ''),
         'mobile': (recognized['mobile'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩+()]'), '').trim(),
         'paymentId': (recognized['paymentId'] ?? '').replaceAll(RegExp(r'[^0-9۰-۹٠-٩]'), ''),
