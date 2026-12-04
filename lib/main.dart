@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'knowledge_pages.dart';
 import 'data/quiz_registry.dart';
+import 'data/rescue_exam_map_assets.dart';
 import 'data/quiz_models.dart';
 import 'purchase_page.dart';
 import 'services/lifetime_purchase_service.dart';
@@ -427,7 +428,7 @@ class ExamPage extends StatelessWidget {
           const _InfoCard(
             icon: Icons.quiz_outlined,
             title: 'آزمون‌های آفلاین',
-            body: 'هر آزمون به‌صورت مستقل طراحی شده است. برای هر سؤال ۳۰ ثانیه در زمان کل آزمون محاسبه می‌شود و می‌توانید تا پایان زمان، پاسخ‌ها را تغییر دهید.',
+            body: 'هر آزمون به‌صورت مستقل طراحی شده است. برای هر سؤال ۳۰ ثانیه در زمان کل آزمون محاسبه می‌شود و می‌توانید تا پایان زمان، پاسخ‌ها را تغییر دهید. گزینه‌های الف تا د در متن هر پرسش آمده‌اند؛ پاسخ را با انتخاب حرف گزینه ثبت کنید.',
           ),
           const SizedBox(height: 10),
           ...quizPacks.map((pack) {
@@ -584,6 +585,93 @@ class _QuizPageState extends State<QuizPage> {
     );
   }
 
+  Widget _buildRescueSourceReference(BuildContext context, int sourceNo) {
+    if (!widget.pack.id.startsWith('rescue-1397-')) {
+      return const SizedBox.shrink();
+    }
+
+    final diagramKey = sourceNo >= 270 && sourceNo <= 273
+        ? 'question_$sourceNo'
+        : null;
+    if (diagramKey != null) {
+      return Card(
+        child: ListTile(
+          leading: const Icon(Icons.image_search, color: navy),
+          title: const Text('تصویر اصلی و نمودار این سؤال'),
+          subtitle: const Text('برای مشاهده و بزرگ‌نمایی تصویر لمس کنید'),
+          trailing: const Icon(Icons.chevron_left),
+          onTap: () => _showRescueReferenceImage(
+            context,
+            diagramKey,
+            'تصویر سؤال $sourceNo - آزمون ۱۳۹۷',
+          ),
+        ),
+      );
+    }
+
+    if (sourceNo >= 274 && sourceNo <= 313) {
+      const references = <Map<String, String>>[
+        {'key': 'network_plan', 'title': 'نقشه اصلی شبکه'},
+        {'key': 'sheet_a', 'title': 'شیت A - صفحه ۳۰ فایل اصلی'},
+        {'key': 'sheet_b', 'title': 'شیت B - صفحه ۳۱ فایل اصلی'},
+        {'key': 'sheet_c', 'title': 'شیت C - صفحه ۳۲ فایل اصلی'},
+        {'key': 'sheet_d', 'title': 'شیت D - صفحه ۳۳ فایل اصلی'},
+      ];
+      return Card(
+        child: ExpansionTile(
+          leading: const Icon(Icons.map_outlined, color: navy),
+          title: const Text('نقشه‌ها و شیت‌های مرجع این بخش'),
+          subtitle: const Text('برای پاسخ به سؤال‌های نقشه‌محور'),
+          children: references.map((reference) {
+            return ListTile(
+              title: Text(reference['title']!),
+              trailing: const Icon(Icons.open_in_full),
+              onTap: () => _showRescueReferenceImage(
+                context,
+                reference['key']!,
+                reference['title']!,
+              ),
+            );
+          }).toList(growable: false),
+        ),
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+
+  void _showRescueReferenceImage(
+    BuildContext context,
+    String key,
+    String title,
+  ) {
+    final encoded = rescueExamMapImageData[key];
+    if (encoded == null) return;
+    final bytes = base64Decode(encoded);
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog.fullscreen(
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(title),
+            leading: IconButton(
+              tooltip: 'بستن',
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.of(dialogContext).pop(),
+            ),
+          ),
+          body: Center(
+            child: InteractiveViewer(
+              minScale: 0.5,
+              maxScale: 7,
+              child: Image.memory(bytes, fit: BoxFit.contain),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final packQuestions = widget.pack.questions;
@@ -626,6 +714,8 @@ class _QuizPageState extends State<QuizPage> {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
+          if (question['sourceNo'] is int)
+            _buildRescueSourceReference(context, question['sourceNo'] as int),
           Card(
             color: selected == null
                 ? const Color(0xFFFFF4E5)
