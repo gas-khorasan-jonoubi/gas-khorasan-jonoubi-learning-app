@@ -26,6 +26,9 @@ void main() {
           expect(question['q'], isA<String>());
           expect((question['q'] as String).trim(), isNotEmpty);
           expect(question['a'], ['الف', 'ب', 'ج', 'د']);
+          // Source alternatives must remain visible in the question text; the
+          // radio controls record the corresponding Persian option letter.
+          expect((question['q'] as String).length, greaterThan(40), reason: pack.id);
           expect(question['correct'], inInclusiveRange(0, 3));
           final sourceNo = question['sourceNo'] as int;
           sourceQuestionIds.add('$year-$sourceNo');
