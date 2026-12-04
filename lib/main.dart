@@ -584,40 +584,6 @@ class _QuizPageState extends State<QuizPage> {
     );
   }
 
-  
-
-  void _showRescueReferenceImage(
-    BuildContext context,
-    String key,
-    String title,
-  ) {
-    final encoded = rescueExamMapImageData[key];
-    if (encoded == null) return;
-    final bytes = base64Decode(encoded);
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => Dialog.fullscreen(
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text(title),
-            leading: IconButton(
-              tooltip: 'بستن',
-              icon: const Icon(Icons.close),
-              onPressed: () => Navigator.of(dialogContext).pop(),
-            ),
-          ),
-          body: Center(
-            child: InteractiveViewer(
-              minScale: 0.5,
-              maxScale: 7,
-              child: Image.memory(bytes, fit: BoxFit.contain),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final packQuestions = widget.pack.questions;
