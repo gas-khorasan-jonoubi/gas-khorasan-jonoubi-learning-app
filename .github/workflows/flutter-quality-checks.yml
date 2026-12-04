@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - feature/rescue-exam-bank
   pull_request:
     branches:
       - main
+      - feature/bill-scan-share
 
 permissions:
   contents: read
