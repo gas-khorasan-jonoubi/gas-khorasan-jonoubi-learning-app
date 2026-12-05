@@ -5,7 +5,8 @@ import 'rescue_exam_payload_parts.dart';
 
 const List<String> _rescueAnswerLabels = ['الف', 'ب', 'ج', 'د'];
 
-/// The two attached source PDFs are bundled offline as 15 separate 40-item exams.
+/// The two source PDFs are bundled offline in 15 packs containing all 588
+/// source questions (275 from 1396 and 313 from 1397), without duplicate padding.
 /// The original question text and the red-marked answer keys are preserved.
 final List<QuizPack> quizPacks = (() {
   final compressed = base64Decode(rescueExamDataZlibBase64);
