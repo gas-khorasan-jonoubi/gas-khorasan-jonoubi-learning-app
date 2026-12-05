@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gas_khorasan_jonoubi_learning_app/data/rescue_exam_data_part_00.dart';
 import 'package:gas_khorasan_jonoubi_learning_app/data/rescue_exam_data_part_01.dart';
@@ -23,7 +24,7 @@ void main() {
     ];
     final output = <int>[];
     final decoder = ZLibDecoder().startChunkedConversion(
-      ChunkedConversionSink.withCallback((chunks) {
+      ChunkedConversionSink<List<int>>.withCallback((chunks) {
         for (final chunk in chunks) {
           output.addAll(chunk);
         }
