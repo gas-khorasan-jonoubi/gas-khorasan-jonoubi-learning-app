@@ -1,4 +1,4 @@
-import 'quiz_models.dart';
+import 'dart:convert';
 import 'quiz_content.dart';
 import 'customer_service_quiz.dart';
 import 'receivables_quiz.dart';
@@ -19,9 +19,10 @@ import 'resource_procurement_quiz.dart';
 import 'customer_experience_quiz.dart';
 import 'risk_management_quiz.dart';
 import 'change_management_quiz.dart';
-
-import 'dart:convert';
+import 'quiz_models.dart';
 import 'rescue_exam_payload_parts.dart';
+
+
 
 const List<String> _rescueAnswerLabels = ['الف', 'ب', 'ج', 'د'];
 
@@ -55,24 +56,24 @@ final List<QuizPack> rescueQuizPacks = _loadRescueQuizPacks();
 
 final List<QuizPack> quizPacks = [
   ...rescueQuizPacks,
-  hseQuizPackQuizPack,
-  customerServiceQuizPackQuizPack,
-  receivablesQuizPackQuizPack,
-  maintenanceQuizPackQuizPack,
-  managementQuizPackQuizPack,
-  gasIndustryQuizPackQuizPack,
-  environmentalQuizPackQuizPack,
-  informationSecurityQuizPackQuizPack,
-  professionalEthicsQuizPackQuizPack,
-  continuityQuizPackQuizPack,
-  productivityQuizPackQuizPack,
-  recordsManagementQuizPackQuizPack,
-  qualityImprovementQuizPackQuizPack,
-  teamworkQuizPackQuizPack,
-  projectManagementQuizPackQuizPack,
-  digitalSkillsQuizPackQuizPack,
-  resourceProcurementQuizPackQuizPack,
-  customerExperienceQuizPackQuizPack,
-  riskManagementQuizPackQuizPack,
-  changeManagementQuizPackQuizPack,
+  hseQuizPack,
+  customerServiceQuizPack,
+  receivablesQuizPack,
+  maintenanceQuizPack,
+  managementQuizPack,
+  gasIndustryQuizPack,
+  environmentalQuizPack,
+  informationSecurityQuizPack,
+  professionalEthicsQuizPack,
+  continuityQuizPack,
+  productivityQuizPack,
+  recordsManagementQuizPack,
+  qualityImprovementQuizPack,
+  teamworkQuizPack,
+  projectManagementQuizPack,
+  digitalSkillsQuizPack,
+  resourceProcurementQuizPack,
+  customerExperienceQuizPack,
+  riskManagementQuizPack,
+  changeManagementQuizPack,
 ];
