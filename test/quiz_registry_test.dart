@@ -31,7 +31,22 @@ void main() {
         for (final question in pack.questions) {
           expect(question['q'], isA<String>());
           expect((question['q'] as String).trim(), isNotEmpty);
-          expect(question['a'], ['الف', 'ب', 'ج', 'د']);
+          final options = question['a'];
+          expect(options, isA<List<dynamic>>(), reason: pack.id);
+          expect((options as List<dynamic>), hasLength(4), reason: pack.id);
+          expect(
+            options.every((option) => option is String && option.trim().isNotEmpty),
+            isTrue,
+            reason: 'هر سؤال باید چهار متن گزینهٔ واقعی و غیرخالی داشته باشد: ${pack.id}',
+          );
+          expect(
+            options.toSet(), hasLength(4),
+            reason: 'گزینه‌های تکراری پذیرفته نیستند: ${pack.id}',
+          );
+          expect(
+            options.toSet().intersection({'الف', 'ب', 'ج', 'د'}), isEmpty,
+            reason: 'برچسب گزینه نمی‌تواند جای متن گزینه باشد: ${pack.id}',
+          );
           expect((question['q'] as String).length, greaterThan(40), reason: pack.id);
           expect(question['correct'], inInclusiveRange(0, 3));
           final sourceNo = question['sourceNo'] as int;
