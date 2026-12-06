@@ -50,8 +50,47 @@ report = {
     "failure": failure,
     "stream_eof": decoder.eof,
 }
+# Even when the final payload is damaged, recover complete top-level pack
+# objects from the valid UTF-8 prefix. Never treat a partial object as valid.
+valid_utf8_end = len(decoded)
 try:
-    parsed = json.loads(decoded.decode("utf-8"))
+    decoded_text = decoded.decode("utf-8")
+except UnicodeDecodeError as exc:
+    valid_utf8_end = exc.start
+    decoded_text = decoded[:valid_utf8_end].decode("utf-8")
+report["first_invalid_utf8_byte"] = None if valid_utf8_end == len(decoded) else valid_utf8_end
+
+recovered_packs = []
+try:
+    stripped = decoded_text.lstrip()
+    if not stripped.startswith("["):
+        raise ValueError("Payload does not start with a JSON array")
+    position = 1
+    json_decoder = json.JSONDecoder()
+    while position < len(stripped):
+        while position < len(stripped) and stripped[position] in " \\t\\r\\n,":
+            position += 1
+        if position >= len(stripped) or stripped[position] == "]":
+            break
+        pack, next_position = json_decoder.raw_decode(stripped, position)
+        if not isinstance(pack, dict):
+            raise ValueError("Top-level payload item is not an object")
+        recovered_packs.append(pack)
+        position = next_position
+except Exception as exc:
+    report["recovery_stop"] = str(exc)
+
+report["recovered_complete_pack_count"] = len(recovered_packs)
+report["recovered_question_count"] = sum(
+    len(pack.get("questions", [])) for pack in recovered_packs
+)
+if recovered_packs:
+    (OUT_DIR / "partial_payload.json").write_text(
+        json.dumps(recovered_packs, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+try:
+    parsed = json.loads(decoded_text)
     report["json_valid"] = True
     report["pack_count"] = len(parsed)
     report["question_count"] = sum(len(pack.get("questions", [])) for pack in parsed)
