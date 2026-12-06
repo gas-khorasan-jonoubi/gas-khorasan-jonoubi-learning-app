@@ -68,7 +68,7 @@ try:
     position = 1
     json_decoder = json.JSONDecoder()
     while position < len(stripped):
-        while position < len(stripped) and stripped[position] in " \\t\\r\\n,":
+        while position < len(stripped) and stripped[position] in " \t\r\n,":
             position += 1
         if position >= len(stripped) or stripped[position] == "]":
             break
