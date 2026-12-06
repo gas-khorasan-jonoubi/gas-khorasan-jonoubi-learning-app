@@ -1,4 +1,6 @@
-import 'quiz_models.dart';
+import 'dart:convert';
+import 'dart:io';
+
 import 'quiz_content.dart';
 import 'customer_service_quiz.dart';
 import 'receivables_quiz.dart';
@@ -19,8 +21,41 @@ import 'resource_procurement_quiz.dart';
 import 'customer_experience_quiz.dart';
 import 'risk_management_quiz.dart';
 import 'change_management_quiz.dart';
+import 'quiz_models.dart';
+import 'rescue_exam_payload_parts.dart';
 
-const List<QuizPack> quizPacks = [
+const List<String> _rescueAnswerLabels = ['الف', 'ب', 'ج', 'د'];
+
+List<QuizPack> _loadRescueQuizPacks() {
+  final compressed = base64Decode(rescueExamDataZlibBase64);
+  final decoded = ZLibDecoder().convert(compressed);
+  final rawPacks = jsonDecode(utf8.decode(decoded)) as List<dynamic>;
+
+  return rawPacks.map((rawPack) {
+    final pack = rawPack as Map<String, dynamic>;
+    final questions = (pack['questions'] as List<dynamic>).map((rawQuestion) {
+      final row = rawQuestion as List<dynamic>;
+      return <String, Object>{
+        'q': row[0] as String,
+        'a': _rescueAnswerLabels,
+        'correct': row[1] as int,
+        'sourceNo': row[2] as int,
+      };
+    }).toList(growable: false);
+
+    return QuizPack(
+      id: pack['id'] as String,
+      title: pack['title'] as String,
+      description: pack['description'] as String,
+      questions: questions,
+    );
+  }).toList(growable: false);
+}
+
+final List<QuizPack> rescueQuizPacks = _loadRescueQuizPacks();
+
+final List<QuizPack> quizPacks = [
+  ...rescueQuizPacks,
   hseQuizPack,
   customerServiceQuizPack,
   receivablesQuizPack,
