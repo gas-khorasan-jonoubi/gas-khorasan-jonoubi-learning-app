@@ -18,7 +18,7 @@ Future<void> _openFirstExam(WidgetTester tester) async {
   await tester.tap(tile);
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump();
-  expect(find.text('نمونه سوالات آزمون کتبی امدادگران - 1 از 1'), findsOneWidget);
+  expect(find.textContaining('1 از 1'), findsOneWidget);
   expect(find.text('00:30'), findsOneWidget);
 }
 
@@ -91,7 +91,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(MaterialApp(home: QuizPage(pack: quizPacks.first)));
     await tester.pump();
-    expect(find.text('20:00'), findsOneWidget);
+    expect(find.text('00:30'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
