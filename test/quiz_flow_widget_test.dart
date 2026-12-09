@@ -41,6 +41,11 @@ void main() {
     await tester.pump();
     expect(find.text('پاسخ این سؤال ثبت شده است'), findsOneWidget);
 
+    // ListView builds off-screen children lazily. Scroll before looking up
+    // the finish control so the test verifies the real visible user flow.
+    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
+
     final finish = find.text('پایان آزمون و ثبت نتیجه');
     expect(finish, findsOneWidget);
     await tester.ensureVisible(finish);
