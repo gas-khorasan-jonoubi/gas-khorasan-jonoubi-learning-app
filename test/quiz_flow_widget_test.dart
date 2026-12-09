@@ -25,7 +25,9 @@ Future<void> _openFirstExam(WidgetTester tester) async {
 void main() {
   testWidgets('opens the first imported 40-question rescue exam', (tester) async {
     await _openFirstExam(tester);
-    expect(find.textContaining('الف'), findsWidgets);
+    expect(find.text('کدام یک از موارد ذیل جزء خط‌مشی شرکت گاز است؟'), findsOneWidget);
+    final options = rescueQuizPacks.single.questions.single['a'] as List<String>;
+    for (final option in options) { expect(find.text(option), findsOneWidget); }
     expect(tester.takeException(), isNull);
   });
 
@@ -40,6 +42,7 @@ void main() {
     expect(find.text('پاسخ این سؤال ثبت شده است'), findsOneWidget);
 
     final finish = find.text('پایان آزمون و ثبت نتیجه');
+    expect(finish, findsOneWidget);
     await tester.ensureVisible(finish);
     await tester.tap(finish);
     await tester.pumpAndSettle();
