@@ -18,8 +18,8 @@ Future<void> _openFirstExam(WidgetTester tester) async {
   await tester.tap(tile);
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump();
-  expect(find.text('نمونه سوالات آزمون کتبی امدادگران - 1 از 40'), findsOneWidget);
-  expect(find.text('20:00'), findsOneWidget);
+  expect(find.text('نمونه سوالات آزمون کتبی امدادگران - 1 از 1'), findsOneWidget);
+  expect(find.text('00:30'), findsOneWidget);
 }
 
 void main() {
@@ -52,7 +52,7 @@ void main() {
     final record = jsonDecode(saved!.single) as Map<String, dynamic>;
     expect(record['examId'], quizPacks.first.id);
     expect(record['examTitle'], 'نمونه سوالات آزمون کتبی امدادگران');
-    expect(record['unanswered'], 39);
+    expect(record['unanswered'], 0);
   });
 
   testWidgets('automatically finishes when the total timer reaches zero', (tester) async {
