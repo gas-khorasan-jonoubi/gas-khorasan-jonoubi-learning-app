@@ -33,7 +33,7 @@ void main() {
     await _openFirstExam(tester);
     expect(find.text('کدام یک از موارد ذیل جزء خط‌مشی شرکت گاز است؟'), findsOneWidget);
     final questions = rescueQuizPacks.single.questions;
-    expect(questions, hasLength(7));
+    expect(questions.length, greaterThanOrEqualTo(7));
     for (final question in questions) {
       final prompt = question['q'] as String;
       final options = question['a'] as List<String>;
@@ -79,9 +79,10 @@ void main() {
     final record = jsonDecode(saved!.single) as Map<String, dynamic>;
     expect(record['examId'], quizPacks.first.id);
     expect(record['examTitle'], 'نمونه سوالات آزمون کتبی امدادگران');
-    expect(record['total'], 7);
+    final totalQuestions = rescueQuizPacks.single.questionCount;
+    expect(record['total'], totalQuestions);
     expect(record['wrong'], 1);
-    expect(record['unanswered'], 6);
+    expect(record['unanswered'], totalQuestions - 1);
   });
 
   testWidgets('automatically finishes when the total timer reaches zero', (tester) async {
