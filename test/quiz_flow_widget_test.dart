@@ -18,16 +18,35 @@ Future<void> _openFirstExam(WidgetTester tester) async {
   await tester.tap(tile);
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump();
-  expect(find.textContaining('1 از 1'), findsOneWidget);
-  expect(find.text('00:30'), findsOneWidget);
+  final questionCount = rescueQuizPacks.single.questionCount;
+  final minutes = (questionCount * 30) ~/ 60;
+  final seconds = (questionCount * 30) % 60;
+  expect(find.textContaining('1 از $questionCount'), findsOneWidget);
+  expect(
+    find.text('${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}'),
+    findsOneWidget,
+  );
 }
 
 void main() {
-  testWidgets('opens the first imported 40-question rescue exam', (tester) async {
+  testWidgets('opens the current user-submitted rescue exam pack', (tester) async {
     await _openFirstExam(tester);
     expect(find.text('کدام یک از موارد ذیل جزء خط‌مشی شرکت گاز است؟'), findsOneWidget);
-    final options = rescueQuizPacks.single.questions.single['a'] as List<String>;
-    for (final option in options) { expect(find.text(option), findsOneWidget); }
+    final questions = rescueQuizPacks.single.questions;
+    expect(questions, hasLength(7));
+    for (final question in questions) {
+      final prompt = question['q'] as String;
+      final options = question['a'] as List<String>;
+      final correct = question['correct'] as int;
+      expect(prompt.trim(), isNotEmpty);
+      expect(options, hasLength(4));
+      expect(options.every((option) => option.trim().isNotEmpty), isTrue);
+      expect(correct, inInclusiveRange(0, 3));
+    }
+    final firstOptions = questions.first['a'] as List<String>;
+    for (final option in firstOptions) {
+      expect(find.text(option), findsOneWidget);
+    }
     expect(tester.takeException(), isNull);
   });
 
@@ -60,7 +79,9 @@ void main() {
     final record = jsonDecode(saved!.single) as Map<String, dynamic>;
     expect(record['examId'], quizPacks.first.id);
     expect(record['examTitle'], 'نمونه سوالات آزمون کتبی امدادگران');
-    expect(record['unanswered'], 0);
+    expect(record['total'], 7);
+    expect(record['wrong'], 1);
+    expect(record['unanswered'], 6);
   });
 
   testWidgets('automatically finishes when the total timer reaches zero', (tester) async {
