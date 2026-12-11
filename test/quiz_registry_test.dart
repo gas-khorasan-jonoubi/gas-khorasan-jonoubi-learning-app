@@ -4,7 +4,7 @@ import 'package:gas_khorasan_jonoubi_learning_app/data/quiz_registry.dart';
 void main() {
   group('دسته‌بندی آزمون‌های سال ۱۳۹۶', () {
     test('contains questions 1 through 45 in the independent general skills quiz', () {
-      expect(rescueQuizPacks, hasLength(7));
+      expect(rescueQuizPacks, hasLength(8));
       final pack = rescueQuizPacks.first;
       expect(pack.id, 'general-skills-1396');
       expect(pack.title, 'مهارت های عمومی');
@@ -133,11 +133,20 @@ void main() {
       expect(mapReadingQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
+
+    test('contains 20 urban and rural gas rescuer questions', () {
+      expect(urbanRuralRescuerQuizPack.id, 'urban-rural-rescuer');
+      expect(urbanRuralRescuerQuizPack.title, 'امدادگر گاز شهری و روستایی');
+      expect(urbanRuralRescuerQuizPack.questions, hasLength(20));
+      expect(urbanRuralRescuerQuizPack.questions.every((q) => q['correct'] == 0), isTrue);
+      expect(rescueQuizPacks.last, same(urbanRuralRescuerQuizPack));
+    });
+
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(27));
-      expect(quizPacks.skip(7), hasLength(20));
-      expect(quizPacks.skip(7).map((pack) => pack.id).toSet(), hasLength(20));
-      expect(quizPacks.skip(6).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
+      expect(quizPacks, hasLength(28));
+      expect(quizPacks.skip(8), hasLength(20));
+      expect(quizPacks.skip(8).map((pack) => pack.id).toSet(), hasLength(20));
+      expect(quizPacks.skip(8).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
   });
 }
