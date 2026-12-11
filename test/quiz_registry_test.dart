@@ -2,13 +2,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gas_khorasan_jonoubi_learning_app/data/quiz_registry.dart';
 
 void main() {
-  group('بانک تدریجی نمونه سوالات آزمون کتبی امدادگران', () {
-    test('contains the first verified 1396 source question', () {
+  group('دسته‌بندی آزمون‌های سال ۱۳۹۶', () {
+    test('contains questions 1 through 45 in the independent general skills quiz', () {
       expect(rescueQuizPacks, hasLength(1));
       final pack = rescueQuizPacks.single;
-      expect(pack.id, 'rescue-1396-progress');
-      expect(pack.title, 'نمونه سوالات آزمون کتبی امدادگران');
-      expect(pack.questions, hasLength(37));
+      expect(pack.id, 'general-skills-1396');
+      expect(pack.title, 'مهارت های عمومی');
+      expect(pack.questions, hasLength(45));
+      expect(pack.questions.first['sourceNo'], 1);
+      expect(pack.questions.last['sourceNo'], 45);
+      expect(pack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
       final question = pack.questions.first;
       expect(question['sourceNo'], 1);
       expect(question['sourceYear'], 1396);
@@ -43,10 +46,10 @@ void main() {
     });
 
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(23));
-      expect(quizPacks.skip(3), hasLength(20));
-      expect(quizPacks.skip(3).map((pack) => pack.id).toSet(), hasLength(20));
-      expect(quizPacks.skip(3).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
+      expect(quizPacks, hasLength(22));
+      expect(quizPacks.skip(2), hasLength(20));
+      expect(quizPacks.skip(2).map((pack) => pack.id).toSet(), hasLength(20));
+      expect(quizPacks.skip(2).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
   });
 }
