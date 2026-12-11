@@ -125,9 +125,9 @@ void main() {
 
     test('keeps all 20 existing legacy quizzes registered', () {
       expect(quizPacks, hasLength(26));
-      expect(quizPacks.skip(5), hasLength(20));
-      expect(quizPacks.skip(5).map((pack) => pack.id).toSet(), hasLength(20));
-      expect(quizPacks.skip(5).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
+      expect(quizPacks.skip(6), hasLength(20));
+      expect(quizPacks.skip(6).map((pack) => pack.id).toSet(), hasLength(20));
+      expect(quizPacks.skip(6).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
   });
 }
