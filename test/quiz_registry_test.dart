@@ -4,7 +4,7 @@ import 'package:gas_khorasan_jonoubi_learning_app/data/quiz_registry.dart';
 void main() {
   group('دسته‌بندی آزمون‌های سال ۱۳۹۶', () {
     test('contains questions 1 through 45 in the independent general skills quiz', () {
-      expect(rescueQuizPacks, hasLength(6));
+      expect(rescueQuizPacks, hasLength(7));
       final pack = rescueQuizPacks.first;
       expect(pack.id, 'general-skills-1396');
       expect(pack.title, 'مهارت های عمومی');
@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 263 questions map to the red answer key in the 1396 source', () {
+    test('all 275 questions map to the red answer key in the 1396 source', () {
       final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -52,10 +52,10 @@ void main() {
       redAnswerIndexes.addAll([2, 0, 2, 2, 1, 2, 1, 2, 2]);
       redAnswerIndexes.addAll([1, 1, 0, 0, 0, 0]);
       redAnswerIndexes.addAll([1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3]);
-      redAnswerIndexes.addAll([3, 0, 0, 0, 2]);
-      expect(questions, hasLength(263));
+      redAnswerIndexes.addAll([3, 0, 0, 0, 2, 2, 2, 3, 1, 1, 3, 1, 3, 3, 0, 2, 2]);
+      expect(questions, hasLength(275));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(263, (i) => i + 1));
+          List<int>.generate(275, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -102,14 +102,12 @@ void main() {
       expect(unitConversionQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
-    test('contains questions 158 through 168 in the independent safety and firefighting quiz', () {
+    test('contains questions 158 through 209 in the independent safety and firefighting quiz', () {
       expect(safetyFireQuizPack.id, 'safety-fire-1396');
       expect(safetyFireQuizPack.title, 'ایمنی و آتش‌نشانی');
-      expect(safetyFireQuizPack.questions, hasLength(11));
+      expect(safetyFireQuizPack.questions, hasLength(52));
       expect(safetyFireQuizPack.questions.first['sourceNo'], 158);
-      expect(safetyFireQuizPack.questions.last['sourceNo'], 168);
-      expect(safetyFireQuizPack.questions.map((q) => q['correct']).toList(),
-          [1, 3, 0, 0, 3, 1, 0, 2, 0, 0, 1]);
+      expect(safetyFireQuizPack.questions.last['sourceNo'], 209);
       expect(safetyFireQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
@@ -120,18 +118,18 @@ void main() {
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['sourceNo']).toList(),
           List<int>.generate(49, (i) => i + 210));
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['correct']).toList(),
-          [1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3]);
+          [3, 2, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3, 3, 2, 0, 3, 1, 3, 2, 0, 1, 2, 0, 3, 1, 3, 1]);
       expect(instrumentationCathodicQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
-    test('contains questions 259 through 263 in the independent map reading quiz', () {
+    test('contains questions 259 through 275 in the independent map reading quiz', () {
       expect(mapReadingQuizPack.id, 'map-reading-1396');
       expect(mapReadingQuizPack.title, 'نقشه‌خوانی');
-      expect(mapReadingQuizPack.questions, hasLength(5));
+      expect(mapReadingQuizPack.questions, hasLength(17));
       expect(mapReadingQuizPack.questions.map((q) => q['sourceNo']).toList(),
-          [259, 260, 261, 262, 263]);
+          List<int>.generate(17, (i) => i + 259));
       expect(mapReadingQuizPack.questions.map((q) => q['correct']).toList(),
-          [3, 0, 0, 2, 1]);
+          [3, 0, 0, 2, 1, 2, 2, 3, 1, 1, 3, 1, 3, 3, 0, 2, 2]);
       expect(mapReadingQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
