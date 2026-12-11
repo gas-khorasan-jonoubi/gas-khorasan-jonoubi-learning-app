@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 143 questions map to the red answer key in the 1396 source', () {
+    test('all 157 questions map to the red answer key in the 1396 source', () {
       final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -45,10 +45,11 @@ void main() {
       redAnswerIndexes.addAll([2, 0, 0, 0, 2, 0, 2, 0, 1, 0, 1, 3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
       redAnswerIndexes.addAll([3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
       redAnswerIndexes.addAll([3, 3]);
-      redAnswerIndexes.addAll([0, 2, 1, 1, 3, 1, 2, 2]);
-      expect(questions, hasLength(143));
+      redAnswerIndexes.addAll([0, 2, 1, 1, 3, 1, 2, 2, 1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 3, 0, 2, 1]);
+      redAnswerIndexes.addAll([1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 3, 0, 2, 1]);
+      expect(questions, hasLength(157));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(143, (i) => i + 1));
+          List<int>.generate(157, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -73,12 +74,12 @@ void main() {
       expect(gasClearanceQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
-    test('contains questions 136 through 143 in the independent unit conversion quiz', () {
+    test('contains questions 136 through 157 in the independent unit conversion quiz', () {
       expect(unitConversionQuizPack.id, 'unit-conversion-1396');
       expect(unitConversionQuizPack.title, 'تبدیل واحد');
-      expect(unitConversionQuizPack.questions, hasLength(8));
+      expect(unitConversionQuizPack.questions, hasLength(22));
       expect(unitConversionQuizPack.questions.first['sourceNo'], 136);
-      expect(unitConversionQuizPack.questions.last['sourceNo'], 143);
+      expect(unitConversionQuizPack.questions.last['sourceNo'], 157);
       expect(unitConversionQuizPack.questions.map((q) => q['correct']).toList(),
           [0, 2, 1, 1, 3, 1, 2, 2]);
       expect(unitConversionQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
