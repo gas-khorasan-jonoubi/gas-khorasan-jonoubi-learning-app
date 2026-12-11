@@ -1352,7 +1352,7 @@ const QuizPack networkEquipmentQuizPack = QuizPack(
 const QuizPack gasClearanceQuizPack = QuizPack(
   id: 'gas-clearance-1396',
   title: 'حریم ها',
-  description: 'آزمون مستقل حریم تأسیسات گاز؛ پرسش‌های ۱۱۰ تا ۱۳۴ از آزمون کتبی سال ۱۳۹۶.',
+  description: 'آزمون مستقل حریم تأسیسات گاز؛ پرسش‌های ۱۱۰ تا ۱۳۵ از آزمون کتبی سال ۱۳۹۶.',
   questions: [
     {
       'q': 'حریم‌های چهارگانه تأسیسات گاز مطابق با مقررات کتابچه حریم کدام است؟',
@@ -1537,6 +1537,18 @@ const QuizPack gasClearanceQuizPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 134,
+      'sourceYear': 1396,
+    },
+    {
+      'q': 'برای جلوگیری از خطرات هنگام حفاری کانال چه نکاتی را بایستی رعایت نمود؟',
+      'a': [
+        'نوارکشی اطراف کانال',
+        'نصب چراغ چشمک‌زن و تمیز کردن اطراف کانال‌ها',
+        'نصب تابلوهای اخطار و مخروط ایمنی',
+        'کلیه موارد',
+      ],
+      'correct': 3,
+      'sourceNo': 135,
       'sourceYear': 1396,
     },
   ],
