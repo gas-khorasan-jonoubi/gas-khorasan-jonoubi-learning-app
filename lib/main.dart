@@ -626,7 +626,6 @@ class _QuizPageState extends State<QuizPage> {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
-          if (question['sourceNo'] is int)
           Card(
             color: selected == null
                 ? const Color(0xFFFFF4E5)
