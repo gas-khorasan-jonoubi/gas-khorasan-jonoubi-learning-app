@@ -9,16 +9,16 @@ import 'package:gas_khorasan_jonoubi_learning_app/data/quiz_registry.dart';
 
 Widget _examHost() => const MaterialApp(home: Scaffold(body: ExamPage()));
 
-Future<void> _openFirstExam(WidgetTester tester) async {
+Future<void> _openUrbanRuralRescuerExam(WidgetTester tester) async {
   await tester.pumpWidget(_examHost());
-  final title = find.text('نمونه سوالات آزمون کتبی امدادگران').first;
+  final title = find.text(urbanRuralRescuerQuizPack.title);
   await tester.ensureVisible(title);
   final tile = find.ancestor(of: title, matching: find.byType(ListTile));
   expect(tile, findsOneWidget);
   await tester.tap(tile);
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump();
-  final questionCount = rescueQuizPacks.single.questionCount;
+  final questionCount = urbanRuralRescuerQuizPack.questionCount;
   final minutes = (questionCount * 30) ~/ 60;
   final seconds = (questionCount * 30) % 60;
   expect(find.textContaining('1 از $questionCount'), findsOneWidget);
@@ -30,9 +30,9 @@ Future<void> _openFirstExam(WidgetTester tester) async {
 
 void main() {
   testWidgets('opens the current user-submitted rescue exam pack', (tester) async {
-    await _openFirstExam(tester);
-    expect(find.text('کدام یک از موارد ذیل جزء خط‌مشی شرکت گاز است؟'), findsOneWidget);
-    final questions = rescueQuizPacks.single.questions;
+    await _openUrbanRuralRescuerExam(tester);
+    expect(find.text(urbanRuralRescuerQuizPack.questions.first['q'] as String), findsOneWidget);
+    final questions = urbanRuralRescuerQuizPack.questions;
     expect(questions.length, greaterThanOrEqualTo(7));
     for (final question in questions) {
       final prompt = question['q'] as String;
@@ -52,9 +52,9 @@ void main() {
 
   testWidgets('records a selected answer and saves the exam result', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await _openFirstExam(tester);
+    await _openUrbanRuralRescuerExam(tester);
 
-    final firstOptions = quizPacks.first.questions.first['a'] as List<String>;
+    final firstOptions = urbanRuralRescuerQuizPack.questions.first['a'] as List<String>;
     expect(firstOptions, hasLength(4));
     await tester.tap(find.text(firstOptions.first).last);
     await tester.pump();
@@ -77,9 +77,9 @@ void main() {
     expect(saved, isNotNull);
     expect(saved, hasLength(1));
     final record = jsonDecode(saved!.single) as Map<String, dynamic>;
-    expect(record['examId'], quizPacks.first.id);
-    expect(record['examTitle'], 'نمونه سوالات آزمون کتبی امدادگران');
-    final totalQuestions = rescueQuizPacks.single.questionCount;
+    expect(record['examId'], urbanRuralRescuerQuizPack.id);
+    expect(record['examTitle'], urbanRuralRescuerQuizPack.title);
+    final totalQuestions = urbanRuralRescuerQuizPack.questionCount;
     expect(record['total'], totalQuestions);
     expect(record['wrong'], 1);
     expect(record['unanswered'], totalQuestions - 1);
@@ -119,9 +119,9 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(MaterialApp(home: QuizPage(pack: quizPacks.first)));
+    await tester.pumpWidget(MaterialApp(home: QuizPage(pack: urbanRuralRescuerQuizPack)));
     await tester.pump();
-    expect(find.text('00:30'), findsOneWidget);
+    expect(find.text('11:00'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
