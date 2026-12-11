@@ -74,6 +74,17 @@ void main() {
       expect(gasClearanceQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
+    test('matches source answers for unit conversion questions 136 through 143', () {
+      final questions = unitConversionQuizPack.questions
+          .where((q) => (q['sourceNo'] as int) <= 143)
+          .toList();
+      expect(questions, hasLength(8));
+      expect(questions.map((q) => q['correct']).toList(),
+          [0, 2, 1, 1, 3, 1, 2, 2]);
+      expect(questions.map((q) => q['sourceNo']).toList(),
+          [136, 137, 138, 139, 140, 141, 142, 143]);
+    });
+
     test('contains questions 136 through 157 in the independent unit conversion quiz', () {
       expect(unitConversionQuizPack.id, 'unit-conversion-1396');
       expect(unitConversionQuizPack.title, 'تبدیل واحد');
