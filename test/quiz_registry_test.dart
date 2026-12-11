@@ -119,7 +119,7 @@ void main() {
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['sourceNo']).toList(),
           List<int>.generate(34, (i) => i + 210));
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['correct']).toList(),
-          [1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2]);
+          [1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3]);
       expect(instrumentationCathodicQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
