@@ -112,6 +112,17 @@ void main() {
       expect(safetyFireQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
+    test('contains the instrumentation and cathodic protection questions from 1396', () {
+      expect(instrumentationCathodicQuizPack.id, 'instrumentation-cathodic-1396');
+      expect(instrumentationCathodicQuizPack.title, 'ابزار دقیق و حفاظت کاتدیک');
+      expect(instrumentationCathodicQuizPack.questions, hasLength(7));
+      expect(instrumentationCathodicQuizPack.questions.map((q) => q['sourceNo']).toList(),
+          [210, 211, 213, 214, 215, 216, 217]);
+      expect(instrumentationCathodicQuizPack.questions.map((q) => q['correct']).toList(),
+          [3, 2, 0, 3, 2, 2, 2]);
+      expect(instrumentationCathodicQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
+    });
+
     test('keeps all 20 existing legacy quizzes registered', () {
       expect(quizPacks, hasLength(26));
       expect(quizPacks.skip(5), hasLength(20));
