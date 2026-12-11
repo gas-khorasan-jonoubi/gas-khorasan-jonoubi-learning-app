@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 242 questions map to the red answer key in the 1396 source', () {
+    test('all 243 questions map to the red answer key in the 1396 source', () {
       final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -51,10 +51,10 @@ void main() {
       redAnswerIndexes.addAll([0, 0, 1, 3, 3, 2, 1, 0, 1, 0, 3, 2, 2]);
       redAnswerIndexes.addAll([2, 0, 2, 2, 1, 2, 1, 2, 2]);
       redAnswerIndexes.addAll([1, 1, 0, 0, 0, 0]);
-      redAnswerIndexes.addAll([3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3]);
-      expect(questions, hasLength(242));
+      redAnswerIndexes.addAll([1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3]);
+      expect(questions, hasLength(243));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          [...List<int>.generate(211, (i) => i + 1), 213, 214, 215, 216, 217, ...List<int>.generate(26, (i) => i + 218)]);
+          List<int>.generate(243, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -115,11 +115,11 @@ void main() {
     test('contains the instrumentation and cathodic protection questions from 1396', () {
       expect(instrumentationCathodicQuizPack.id, 'instrumentation-cathodic-1396');
       expect(instrumentationCathodicQuizPack.title, 'ابزار دقیق و حفاظت کاتدیک');
-      expect(instrumentationCathodicQuizPack.questions, hasLength(33));
+      expect(instrumentationCathodicQuizPack.questions, hasLength(34));
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['sourceNo']).toList(),
-          [210, 211, 213, 214, 215, 216, 217, ...List<int>.generate(26, (i) => i + 218)]);
+          List<int>.generate(34, (i) => i + 210));
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['correct']).toList(),
-          [3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2]);
+          [1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2]);
       expect(instrumentationCathodicQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
