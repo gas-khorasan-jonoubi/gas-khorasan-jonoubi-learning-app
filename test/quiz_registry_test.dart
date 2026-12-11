@@ -5,7 +5,7 @@ void main() {
   group('دسته‌بندی آزمون‌های سال ۱۳۹۶', () {
     test('contains questions 1 through 45 in the independent general skills quiz', () {
       expect(rescueQuizPacks, hasLength(3));
-      final pack = rescueQuizPacks.single;
+      final pack = rescueQuizPacks.first;
       expect(pack.id, 'general-skills-1396');
       expect(pack.title, 'مهارت های عمومی');
       expect(pack.questions, hasLength(45));
