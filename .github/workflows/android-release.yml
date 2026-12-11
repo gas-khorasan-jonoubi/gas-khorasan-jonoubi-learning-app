@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - "feature/bill-scan-share"
+      - "feature/rescue-exam-bank"
     tags:
       - "v*"
 
@@ -105,11 +106,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${BAZAAR_LIFETIME_PRODUCT_ID:-}" ] && [ -z "${BAZAAR_RSA_PUBLIC_KEY:-}" ]; then
-            if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" != "refs/heads/feature/bill-scan-share" ]; then
+            if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" != "refs/heads/feature/bill-scan-share" ] && [ "$GITHUB_REF" != "refs/heads/feature/rescue-exam-bank" ]; then
               echo "A tagged/public release requires both Bazaar billing secrets. Refusing to build an APK that cannot unlock."
               exit 1
             fi
-            if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] && [ "$GITHUB_REF" != "refs/heads/feature/bill-scan-share" ]; then
+            if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] && [ "$GITHUB_REF" != "refs/heads/feature/bill-scan-share" ] && [ "$GITHUB_REF" != "refs/heads/feature/rescue-exam-bank" ]; then
               echo "Private test builds are allowed only from workflow_dispatch or the designated feature branch."
               exit 1
             fi

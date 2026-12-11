@@ -25,7 +25,7 @@ void main() {
       findsOneWidget,
     );
 
-    final quizInfo = find.textContaining('۲۰ آزمون مستقل');
+    final quizInfo = find.textContaining('۳۵ مجموعه آزمون');
     await tester.scrollUntilVisible(
       quizInfo,
       250,
