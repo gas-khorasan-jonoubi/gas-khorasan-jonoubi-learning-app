@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 157 questions map to the red answer key in the 1396 source', () {
+    test('all 168 questions map to the red answer key in the 1396 source', () {
       final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -46,9 +46,10 @@ void main() {
       redAnswerIndexes.addAll([3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
       redAnswerIndexes.addAll([3, 3]);
       redAnswerIndexes.addAll([0, 2, 1, 1, 3, 1, 2, 2, 1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 2, 0, 2, 1]);
-      expect(questions, hasLength(157));
+      redAnswerIndexes.addAll([1, 3, 0, 0, 3, 1, 0, 2, 0, 0, 1]);
+      expect(questions, hasLength(168));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(157, (i) => i + 1));
+          List<int>.generate(168, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -84,11 +85,22 @@ void main() {
       expect(unitConversionQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
+    test('contains questions 158 through 168 in the independent safety and firefighting quiz', () {
+      expect(safetyFireQuizPack.id, 'safety-fire-1396');
+      expect(safetyFireQuizPack.title, 'ایمنی و آتش‌نشانی');
+      expect(safetyFireQuizPack.questions, hasLength(11));
+      expect(safetyFireQuizPack.questions.first['sourceNo'], 158);
+      expect(safetyFireQuizPack.questions.last['sourceNo'], 168);
+      expect(safetyFireQuizPack.questions.map((q) => q['correct']).toList(),
+          [1, 3, 0, 0, 3, 1, 0, 2, 0, 0, 1]);
+      expect(safetyFireQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
+    });
+
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(24));
-      expect(quizPacks.skip(4), hasLength(20));
-      expect(quizPacks.skip(4).map((pack) => pack.id).toSet(), hasLength(20));
-      expect(quizPacks.skip(4).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
+      expect(quizPacks, hasLength(25));
+      expect(quizPacks.skip(5), hasLength(20));
+      expect(quizPacks.skip(5).map((pack) => pack.id).toSet(), hasLength(20));
+      expect(quizPacks.skip(5).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
   });
 }
