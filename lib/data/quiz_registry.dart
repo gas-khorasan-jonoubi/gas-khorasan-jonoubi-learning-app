@@ -1687,7 +1687,7 @@ const QuizPack unitConversionQuizPack = QuizPack(
     {
       'q': '۱۰ کیلوکالری معادل چند BTU می‌باشد؟',
       'a': ['۱۰ BTU', '۳۹۷ BTU', '۳۹/۷ BTU', '۳/۹۷ BTU'],
-      'correct': 3,
+      'correct': 2,
       'sourceNo': 154,
       'sourceYear': 1396,
     },
