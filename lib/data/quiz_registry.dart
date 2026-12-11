@@ -2105,7 +2105,7 @@ const QuizPack safetyFireQuizPack = QuizPack(
 const QuizPack instrumentationCathodicQuizPack = QuizPack(
   id: 'instrumentation-cathodic-1396',
   title: 'ابزار دقیق و حفاظت کاتدیک',
-  description: 'آزمون مستقل ابزار دقیق و حفاظت کاتدیک؛ پرسش‌های ۲۱۰ تا ۲۱۷ از مجموعه آزمون کتبی سال ۱۳۹۶.',
+  description: 'آزمون مستقل ابزار دقیق و حفاظت کاتدیک؛ پرسش‌های ۲۱۰ تا ۲۴۳ از مجموعه آزمون کتبی سال ۱۳۹۶.',
   questions: [
     {
       'q': 'به چه دلیل از ضد یخ صنعتی در هیترها استفاده می‌شود؟',
