@@ -8,8 +8,8 @@ void main() {
       final pack = rescueQuizPacks.single;
       expect(pack.id, 'rescue-1396-progress');
       expect(pack.title, 'نمونه سوالات آزمون کتبی امدادگران');
-      expect(pack.questions, hasLength(1));
-      final question = pack.questions.single;
+      expect(pack.questions, hasLength(37));
+      final question = pack.questions.first;
       expect(question['sourceNo'], 1);
       expect(question['sourceYear'], 1396);
       expect(question['q'], 'کدام یک از موارد ذیل جزء خط‌مشی شرکت گاز است؟');
