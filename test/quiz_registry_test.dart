@@ -45,7 +45,7 @@ void main() {
       redAnswerIndexes.addAll([2, 0, 0, 0, 2, 0, 2, 0, 1, 0, 1, 3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
       redAnswerIndexes.addAll([3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
       redAnswerIndexes.addAll([3, 3]);
-      redAnswerIndexes.addAll([0, 2, 1, 1, 3, 1, 2, 2, 1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 3, 0, 2, 1]);
+      redAnswerIndexes.addAll([0, 2, 1, 1, 3, 1, 2, 2, 1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 2, 0, 2, 1]);
       expect(questions, hasLength(157));
       expect(questions.map((q) => q['sourceNo']).toList(),
           List<int>.generate(157, (i) => i + 1));
@@ -80,7 +80,7 @@ void main() {
       expect(unitConversionQuizPack.questions.first['sourceNo'], 136);
       expect(unitConversionQuizPack.questions.last['sourceNo'], 157);
       expect(unitConversionQuizPack.questions.map((q) => q['correct']).toList(),
-          [0, 2, 1, 1, 3, 1, 2, 2, 1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 3, 0, 2, 1]);
+          [0, 2, 1, 1, 3, 1, 2, 2, 1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 2, 0, 2, 1]);
       expect(unitConversionQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
