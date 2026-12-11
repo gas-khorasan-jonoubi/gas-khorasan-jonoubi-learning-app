@@ -2453,6 +2453,51 @@ const QuizPack instrumentationCathodicQuizPack = QuizPack(
   ],
 );
 
+const QuizPack mapReadingQuizPack = QuizPack(
+  id: 'map-reading-1396',
+  title: 'نقشه‌خوانی',
+  description: 'آزمون مستقل نقشه‌خوانی؛ پرسش‌های ۲۵۹ تا ۲۶۳ از مجموعه آزمون کتبی سال ۱۳۹۶.',
+  questions: [
+    {
+      'q': 'شماره سه‌رقمی در شیرها در نقشه، بیانگر چه سایزی از شیر است؟',
+      'a': ['۸ اینچ یا ۱۶۰ میلی‌متر', '۶ اینچ یا ۱۲۵ میلی‌متر', '۴ اینچ یا ۹۰ میلی‌متر', '۲ اینچ یا ۶۳ میلی‌متر'],
+      'correct': 3,
+      'sourceNo': 259,
+      'sourceYear': 1396,
+    },
+    {
+      'q': 'مقیاس نقشه‌های ازبیلت و نقشه‌های Location (نقشه‌های کلی ساب‌زون‌ها) به ترتیب چقدر است؟',
+      'a': ['۱/۲۰۰ و ۱/۵۰۰۰', '۱/۲۰۰ و ۱/۱۰۰۰۰', '۱/۲۰۰ و ۱/۱۰۰۰', '۱/۵۰۰۰ و ۱/۲۰۰'],
+      'correct': 0,
+      'sourceNo': 260,
+      'sourceYear': 1396,
+    },
+    {
+      'q': 'شماره‌گذاری خطوط فولادی بر روی نقشه‌ها چگونه صورت می‌پذیرد؟',
+      'a': ['۲ اینچ شماره ۱۰۰ به بالا؛ ۴ اینچ از شماره ۰۱ تا ۱۹', '۴ اینچ شماره ۱۰۰ به بالا؛ ۶ اینچ از شماره ۲۰ تا ۳۹', '۲ اینچ شماره ۱۰۰ به بالا؛ ۴ اینچ از شماره ۴۰ تا ۴۹', '۴ اینچ شماره ۱۰۰ به بالا؛ ۶ اینچ از شماره ۵۰ تا ۵۹'],
+      'correct': 0,
+      'sourceNo': 261,
+      'sourceYear': 1396,
+    },
+    {
+      'q': 'مطابق نقشه‌های طراحی، سایز شیر شماره ۵۲ در نقشه‌های ازبیلت جدید چه میزان است؟',
+      'a': ['۶ اینچ', '۸ اینچ', '۱۰ اینچ', '۱۲ اینچ'],
+      'correct': 2,
+      'sourceNo': 262,
+      'sourceYear': 1396,
+    },
+    {
+      'q': 'اندازه واقعی خطی به طول ۲/۵ سانتی‌متر از روی ازبیلت شبکه شهری چقدر است؟',
+      'a': ['۵۰۰۰ سانتی‌متر', '۵ متر', '۲۰۰ متر', '۲۰ متر'],
+      'correct': 1,
+      'sourceNo': 263,
+      'sourceYear': 1396,
+    },
+  ],
+);
+  ],
+);
+
 final List<QuizPack> rescueQuizPacks = [
   generalSkillsQuizPack,
   networkEquipmentQuizPack,
@@ -2460,6 +2505,7 @@ final List<QuizPack> rescueQuizPacks = [
   unitConversionQuizPack,
   safetyFireQuizPack,
   instrumentationCathodicQuizPack,
+  mapReadingQuizPack,
 ];
 
 final List<QuizPack> quizPacks = [
