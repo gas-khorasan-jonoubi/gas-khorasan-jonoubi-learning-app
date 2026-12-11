@@ -58,11 +58,22 @@ void main() {
       expect(networkEquipmentQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
+    test('contains questions 110 through 120 in the independent gas clearance quiz', () {
+      expect(gasClearanceQuizPack.id, 'gas-clearance-1396');
+      expect(gasClearanceQuizPack.title, 'حریم ها');
+      expect(gasClearanceQuizPack.questions, hasLength(11));
+      expect(gasClearanceQuizPack.questions.first['sourceNo'], 110);
+      expect(gasClearanceQuizPack.questions.last['sourceNo'], 120);
+      expect(gasClearanceQuizPack.questions.map((q) => q['correct']).toList(),
+          [2, 0, 0, 0, 2, 0, 2, 0, 1, 0, 1]);
+      expect(gasClearanceQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
+    });
+
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(22));
-      expect(quizPacks.skip(2), hasLength(20));
-      expect(quizPacks.skip(2).map((pack) => pack.id).toSet(), hasLength(20));
-      expect(quizPacks.skip(2).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
+      expect(quizPacks, hasLength(23));
+      expect(quizPacks.skip(3), hasLength(20));
+      expect(quizPacks.skip(3).map((pack) => pack.id).toSet(), hasLength(20));
+      expect(quizPacks.skip(3).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
   });
 }
