@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 58 questions map to the red answer key in the first six pages of 1396', () {
+    test('all 85 questions map to the red answer key in the first eight pages of 1396', () {
       final questions = quizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -37,12 +37,23 @@ void main() {
         0, 3, 3, 1, 2, 2, 2, 2, 2, 0, 1, 3, 1, 3, 2, 0, 1, 3, 0, 3,
         0, 3, 0, 2, 1, 0, 3, 1,
         2, 2, 2, 0, 0, 3, 1, 1, 1, 2, 3, 2, 2,
+        2, 3, 3, 1, 1, 1, 1, 2, 0, 3, 1, 2, 2,
+        3, 2, 2, 2, 1, 1, 0, 3, 3, 2, 3, 2, 2, 3,
       ];
-      expect(questions, hasLength(58));
+      expect(questions, hasLength(85));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(58, (i) => i + 1));
+          List<int>.generate(85, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
+    });
+
+    test('contains questions 46 through 85 in the independent network equipment quiz', () {
+      expect(networkEquipmentQuizPack.id, 'network-equipment-1396');
+      expect(networkEquipmentQuizPack.title, 'تجهیزات و اقلام شبکه و امداد');
+      expect(networkEquipmentQuizPack.questions, hasLength(40));
+      expect(networkEquipmentQuizPack.questions.first['sourceNo'], 46);
+      expect(networkEquipmentQuizPack.questions.last['sourceNo'], 85);
+      expect(networkEquipmentQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
     test('keeps all 20 existing legacy quizzes registered', () {
