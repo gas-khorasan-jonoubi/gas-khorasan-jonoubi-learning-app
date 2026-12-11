@@ -4,7 +4,7 @@ import 'package:gas_khorasan_jonoubi_learning_app/data/quiz_registry.dart';
 void main() {
   group('دسته‌بندی آزمون‌های سال ۱۳۹۶', () {
     test('contains questions 1 through 45 in the independent general skills quiz', () {
-      expect(rescueQuizPacks, hasLength(5));
+      expect(rescueQuizPacks, hasLength(6));
       final pack = rescueQuizPacks.first;
       expect(pack.id, 'general-skills-1396');
       expect(pack.title, 'مهارت های عمومی');
@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 209 questions map to the red answer key in the 1396 source', () {
+    test('all 216 questions map to the red answer key in the 1396 source', () {
       final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -51,9 +51,10 @@ void main() {
       redAnswerIndexes.addAll([0, 0, 1, 3, 3, 2, 1, 0, 1, 0, 3, 2, 2]);
       redAnswerIndexes.addAll([2, 0, 2, 2, 1, 2, 1, 2, 2]);
       redAnswerIndexes.addAll([1, 1, 0, 0, 0, 0]);
-      expect(questions, hasLength(209));
+      redAnswerIndexes.addAll([3, 2, 0, 3, 2, 2, 2]);
+      expect(questions, hasLength(216));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(209, (i) => i + 1));
+          [...List<int>.generate(211, (i) => i + 1), 213, 214, 215, 216, 217]);
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -112,7 +113,7 @@ void main() {
     });
 
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(25));
+      expect(quizPacks, hasLength(26));
       expect(quizPacks.skip(5), hasLength(20));
       expect(quizPacks.skip(5).map((pack) => pack.id).toSet(), hasLength(20));
       expect(quizPacks.skip(5).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
