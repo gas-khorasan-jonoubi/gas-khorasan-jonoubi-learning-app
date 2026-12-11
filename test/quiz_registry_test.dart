@@ -4,7 +4,7 @@ import 'package:gas_khorasan_jonoubi_learning_app/data/quiz_registry.dart';
 void main() {
   group('دسته‌بندی آزمون‌های سال ۱۳۹۶', () {
     test('contains questions 1 through 45 in the independent general skills quiz', () {
-      expect(rescueQuizPacks, hasLength(3));
+      expect(rescueQuizPacks, hasLength(4));
       final pack = rescueQuizPacks.first;
       expect(pack.id, 'general-skills-1396');
       expect(pack.title, 'مهارت های عمومی');
@@ -26,8 +26,8 @@ void main() {
     });
 
 
-    test('all 135 questions map to the red answer key in the 1396 source', () {
-      final questions = quizPacks
+    test('all 143 questions map to the red answer key in the 1396 source', () {
+      final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
           .toList()
@@ -45,9 +45,10 @@ void main() {
       redAnswerIndexes.addAll([2, 0, 0, 0, 2, 0, 2, 0, 1, 0, 1, 3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
       redAnswerIndexes.addAll([3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
       redAnswerIndexes.addAll([3, 3]);
-      expect(questions, hasLength(135));
+      redAnswerIndexes.addAll([0, 2, 1, 1, 3, 1, 2, 2]);
+      expect(questions, hasLength(143));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(135, (i) => i + 1));
+          List<int>.generate(143, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -72,11 +73,22 @@ void main() {
       expect(gasClearanceQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
+    test('contains questions 136 through 143 in the independent unit conversion quiz', () {
+      expect(unitConversionQuizPack.id, 'unit-conversion-1396');
+      expect(unitConversionQuizPack.title, 'تبدیل واحد');
+      expect(unitConversionQuizPack.questions, hasLength(8));
+      expect(unitConversionQuizPack.questions.first['sourceNo'], 136);
+      expect(unitConversionQuizPack.questions.last['sourceNo'], 143);
+      expect(unitConversionQuizPack.questions.map((q) => q['correct']).toList(),
+          [0, 2, 1, 1, 3, 1, 2, 2]);
+      expect(unitConversionQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
+    });
+
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(23));
-      expect(quizPacks.skip(3), hasLength(20));
-      expect(quizPacks.skip(3).map((pack) => pack.id).toSet(), hasLength(20));
-      expect(quizPacks.skip(3).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
+      expect(quizPacks, hasLength(24));
+      expect(quizPacks.skip(4), hasLength(20));
+      expect(quizPacks.skip(4).map((pack) => pack.id).toSet(), hasLength(20));
+      expect(quizPacks.skip(4).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
   });
 }
