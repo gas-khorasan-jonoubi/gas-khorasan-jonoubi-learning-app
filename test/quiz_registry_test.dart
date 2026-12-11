@@ -140,7 +140,7 @@ void main() {
       expect(urbanRuralRescuerQuizPack.questions, hasLength(22));
       expect(urbanRuralRescuerQuizPack.questions[0]['correct'], 1);
       expect(urbanRuralRescuerQuizPack.questions[1]['correct'], 0);
-      expect(urbanRuralRescuerQuizPack.questions.every((q) => q['correct'] == 0), isTrue);
+      expect(urbanRuralRescuerQuizPack.questions.skip(2).every((q) => q['correct'] == 0), isTrue);
       expect(rescueQuizPacks.last, same(urbanRuralRescuerQuizPack));
     });
 
