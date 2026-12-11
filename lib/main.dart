@@ -561,6 +561,8 @@ class _QuizPageState extends State<QuizPage> {
                 'q': question['q'] as String,
                 'a': List<String>.from(question['a'] as List<String>),
                 'correct': question['correct'] as int,
+                if (question['sourceNo'] is int) 'sourceNo': question['sourceNo'] as int,
+                if (question['sourceYear'] is int) 'sourceYear': question['sourceYear'] as int,
               })
           .toList(),
     };
