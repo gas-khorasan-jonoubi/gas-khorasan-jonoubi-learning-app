@@ -1614,6 +1614,7 @@ const QuizPack unitConversionQuizPack = QuizPack(
       'correct': 2,
       'sourceNo': 143,
       'sourceYear': 1396,
+    },
     {
       'q': '۶۰ درجه فارنهایت چند درجه سانتی‌گراد است؟',
       'a': ['۳۲', '۱۵/۵', '۱۴/۳۰', '۳۰/۵'],
