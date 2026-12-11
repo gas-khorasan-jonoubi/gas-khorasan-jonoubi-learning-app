@@ -469,7 +469,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       'correct': 3,
       'sourceNo': 37,
       'sourceYear': 1396,
-    },,
+    },
 
     {
       'q': 'خونریزی و شوک باعث .......... می‌شود؟',
@@ -739,7 +739,6 @@ final List<QuizPack> rescueQuizPacks = [generalSkillsQuizPack];
 
 final List<QuizPack> quizPacks = [
   ...rescueQuizPacks,
-  generalSkillsQuizPack,
   networkEquipmentQuizPack,
   hseQuizPack,
   customerServiceQuizPack,
