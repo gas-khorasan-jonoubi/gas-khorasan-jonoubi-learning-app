@@ -2495,8 +2495,6 @@ const QuizPack mapReadingQuizPack = QuizPack(
     },
   ],
 );
-  ],
-);
 
 final List<QuizPack> rescueQuizPacks = [
   generalSkillsQuizPack,
