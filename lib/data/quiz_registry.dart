@@ -20,10 +20,10 @@ import 'risk_management_quiz.dart';
 import 'change_management_quiz.dart';
 import 'quiz_models.dart';
 
-const QuizPack rescueQuizProgressPack = QuizPack(
-  id: 'rescue-1396-progress',
-  title: 'نمونه سوالات آزمون کتبی امدادگران',
-  description: 'بانک سؤال‌های تأییدشده آزمون امدادگران سال ۱۳۹۶؛ این بانک به‌تدریج تکمیل می‌شود.',
+const QuizPack generalSkillsQuizPack = QuizPack(
+  id: 'general-skills-1396',
+  title: 'مهارت های عمومی',
+  description: 'آزمون مستقل مهارت‌های عمومی؛ ۴۵ پرسش از مجموعه آزمون کتبی سال ۱۳۹۶.',
   questions: [
     {
       'q': 'کدام یک از موارد ذیل جزء خط‌مشی شرکت گاز است؟',
@@ -469,16 +469,8 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       'correct': 3,
       'sourceNo': 37,
       'sourceYear': 1396,
-    },
-  ],
-);
+    },,
 
-
-const QuizPack generalSkillsQuizPack = QuizPack(
-  id: 'general-skills-1396',
-  title: 'مهارت های عمومی',
-  description: 'آزمون مستقل مهارت‌های عمومی؛ ۸ پرسش از مجموعه آزمون کتبی امدادگران سال ۱۳۹۶.',
-  questions: [
     {
       'q': 'خونریزی و شوک باعث .......... می‌شود؟',
       'a': [
@@ -743,7 +735,7 @@ const QuizPack networkEquipmentQuizPack = QuizPack(
   ],
 );
 
-final List<QuizPack> rescueQuizPacks = [rescueQuizProgressPack];
+final List<QuizPack> rescueQuizPacks = [generalSkillsQuizPack];
 
 final List<QuizPack> quizPacks = [
   ...rescueQuizPacks,
