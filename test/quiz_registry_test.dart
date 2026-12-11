@@ -134,10 +134,12 @@ void main() {
     });
 
 
-    test('contains 20 urban and rural gas rescuer questions', () {
+    test('contains 22 urban and rural gas rescuer questions', () {
       expect(urbanRuralRescuerQuizPack.id, 'urban-rural-rescuer');
       expect(urbanRuralRescuerQuizPack.title, 'امدادگر گاز شهری و روستایی');
-      expect(urbanRuralRescuerQuizPack.questions, hasLength(20));
+      expect(urbanRuralRescuerQuizPack.questions, hasLength(22));
+      expect(urbanRuralRescuerQuizPack.questions[0]['correct'], 1);
+      expect(urbanRuralRescuerQuizPack.questions[1]['correct'], 0);
       expect(urbanRuralRescuerQuizPack.questions.every((q) => q['correct'] == 0), isTrue);
       expect(rescueQuizPacks.last, same(urbanRuralRescuerQuizPack));
     });
