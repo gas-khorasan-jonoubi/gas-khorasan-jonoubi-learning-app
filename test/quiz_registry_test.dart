@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 168 questions map to the red answer key in the 1396 source', () {
+    test('all 181 questions map to the red answer key in the 1396 source', () {
       final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -47,9 +47,10 @@ void main() {
       redAnswerIndexes.addAll([3, 3]);
       redAnswerIndexes.addAll([0, 2, 1, 1, 3, 1, 2, 2, 1, 0, 2, 3, 2, 2, 1, 0, 0, 1, 3, 0, 2, 1]);
       redAnswerIndexes.addAll([1, 3, 0, 0, 3, 1, 0, 2, 0, 0, 1]);
-      expect(questions, hasLength(168));
+      redAnswerIndexes.addAll([3, 0, 2, 3, 0, 0, 3, 3, 2, 2, 2, 0, 0]);
+      expect(questions, hasLength(181));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(168, (i) => i + 1));
+          List<int>.generate(181, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
