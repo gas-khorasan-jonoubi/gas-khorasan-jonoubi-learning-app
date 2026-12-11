@@ -22,11 +22,31 @@ void main() {
       expect(question['correct'], 3);
     });
 
+
+    test('all 58 questions map to the red answer key in the first six pages of 1396', () {
+      final questions = quizPacks
+          .expand((pack) => pack.questions)
+          .where((question) => question.containsKey('sourceNo'))
+          .toList()
+        ..sort((a, b) => (a['sourceNo'] as int).compareTo(b['sourceNo'] as int));
+      const redAnswerIndexes = [
+        3, 0, 0, 3, 2, 3, 3, 0, 2, 1, 1, 3, 1, 0, 1, 0, 3,
+        0, 3, 3, 1, 2, 2, 2, 2, 2, 0, 1, 3, 1, 3, 2, 0, 1, 3, 0, 3,
+        0, 3, 0, 2, 1, 0, 3, 1,
+        2, 2, 2, 0, 0, 3, 1, 1, 1, 2, 3, 2, 2,
+      ];
+      expect(questions, hasLength(58));
+      expect(questions.map((q) => q['sourceNo']).toList(),
+          List<int>.generate(58, (i) => i + 1));
+      expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
+      expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
+    });
+
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(21));
-      expect(quizPacks.skip(1), hasLength(20));
-      expect(quizPacks.skip(1).map((pack) => pack.id).toSet(), hasLength(20));
-      expect(quizPacks.skip(1).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
+      expect(quizPacks, hasLength(23));
+      expect(quizPacks.skip(3), hasLength(20));
+      expect(quizPacks.skip(3).map((pack) => pack.id).toSet(), hasLength(20));
+      expect(quizPacks.skip(3).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
   });
 }
