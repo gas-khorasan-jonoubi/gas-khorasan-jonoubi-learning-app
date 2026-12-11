@@ -12,7 +12,11 @@ Widget _examHost() => const MaterialApp(home: Scaffold(body: ExamPage()));
 Future<void> _openUrbanRuralRescuerExam(WidgetTester tester) async {
   await tester.pumpWidget(_examHost());
   final title = find.text(urbanRuralRescuerQuizPack.title);
-  await tester.ensureVisible(title);
+  await tester.scrollUntilVisible(
+    title,
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
   final tile = find.ancestor(of: title, matching: find.byType(ListTile));
   expect(tile, findsOneWidget);
   await tester.tap(tile);
