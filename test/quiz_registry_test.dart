@@ -131,6 +131,13 @@ void main() {
       expect(mapReadingQuizPack.questions.map((q) => q['correct']).toList(),
           [3, 0, 0, 2, 1, 2, 2, 3, 1, 1, 3, 1, 3, 3, 0, 2, 2]);
       expect(mapReadingQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
+      expect(mapReadingQuizPack.questions[7]['q'],
+          'اندازه واقعی خطی به طول ۱۰ سانتی‌متر از روی ازبیلت شبکه شهری چقدر است؟');
+      expect(mapReadingQuizPack.questions[7]['correct'], 3);
+      expect(mapReadingQuizPack.questions
+          .where((q) => [264, 265, 269, 270, 271, 272, 273, 274, 275]
+              .contains(q['sourceNo'])).map((q) => q['sourceNo']).toList(),
+          [264, 265, 269, 270, 271, 272, 273, 274, 275]);
     });
 
 
