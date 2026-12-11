@@ -48,6 +48,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 2,
+      'sourceYear': 1396,
     },
     {
       'q': 'در صورت رؤیت کدهای مصرف ۴۰، ۳۰، ۲۰ و ۱۰ روی قبض گاز، نوع مصرف از چپ به راست برابر است با:',
@@ -59,6 +60,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 3,
+      'sourceYear': 1396,
     },
     {
       'q': 'حداکثر قطر اسمی مجاز برای لوله‌کشی داخلی منازل مشترکین جزء چند اینچ است؟',
@@ -70,6 +72,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 4,
+      'sourceYear': 1396,
     },
     {
       'q': 'حداکثر طول مجاز و قطر شیلنگ جهت وصل گاز به دستگاه گازسوز چه میزان است؟',
@@ -81,6 +84,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 2,
       'sourceNo': 5,
+      'sourceYear': 1396,
     },
     {
       'q': 'استفاده از دودکش مشترک چه زمانی مجاز است؟',
@@ -92,6 +96,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 6,
+      'sourceYear': 1396,
     },
     {
       'q': 'کلید اصلی کنترل اتومبیل .......... است؟',
@@ -103,6 +108,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 7,
+      'sourceYear': 1396,
     },
     {
       'q': 'کدام‌یک از موارد زیر جزء بازدیدهای روزانه اتومبیل به حساب نمی‌آید؟',
@@ -114,6 +120,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 8,
+      'sourceYear': 1396,
     },
     {
       'q': 'با توجه به جریان ترافیک پیش رو و کنترل اوضاع از طریق نگاه کردن به اطراف و استفاده از آینه‌ها در حین رانندگی، به کدام خصوصیت رانندگان تدافعی اشاره دارد؟',
@@ -125,6 +132,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 2,
       'sourceNo': 9,
+      'sourceYear': 1396,
     },
     {
       'q': 'کدام قابلیت برای رانندگی بی‌خطر بیشتر اهمیت دارد؟',
@@ -136,6 +144,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 1,
       'sourceNo': 10,
+      'sourceYear': 1396,
     },
     {
       'q': 'در هنگام تصادف، هرچقدر وزن اشیاء بیشتر باشد، احتمال آسیب به سرنشینان:',
@@ -147,6 +156,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 1,
       'sourceNo': 11,
+      'sourceYear': 1396,
     },
     {
       'q': 'کدام مورد از ویژگی‌های ترمز ABS نمی‌باشد؟',
@@ -158,6 +168,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 12,
+      'sourceYear': 1396,
     },
     {
       'q': 'در هنگام لغزش و سرخوردن چرخ‌های عقب خودرو، کدام عکس‌العمل ایمن‌تر است؟',
@@ -169,6 +180,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 1,
       'sourceNo': 13,
+      'sourceYear': 1396,
     },
     {
       'q': 'کدام گزینه صحیح‌تر است؟',
@@ -180,6 +192,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 14,
+      'sourceYear': 1396,
     },
     {
       'q': 'هنگام ترکیدن تایر جلو، کدام اقدام صحیح است؟',
@@ -191,6 +204,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 1,
       'sourceNo': 15,
+      'sourceYear': 1396,
     },
     {
       'q': 'شریان‌های اصلی را نام ببرید؟',
@@ -202,6 +216,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 16,
+      'sourceYear': 1396,
     },
     {
       'q': 'وقت طلایی هنگام قطع تنفس جهت احیای مجدد مصدوم چند دقیقه است؟',
@@ -213,6 +228,7 @@ const QuizPack rescueQuizProgressPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 17,
+      'sourceYear': 1396,
     },
     {
       'q': 'هدف اصلی ارگونومی عبارت است از:',
@@ -459,9 +475,9 @@ const QuizPack rescueQuizProgressPack = QuizPack(
 
 
 const QuizPack generalSkillsQuizPack = QuizPack(
-  id: 'general-skills-1397',
+  id: 'general-skills-1396',
   title: 'مهارت های عمومی',
-  description: 'آزمون مستقل مهارت‌های عمومی؛ ۸ پرسش از مجموعه آزمون کتبی امدادگران سال ۱۳۹۷.',
+  description: 'آزمون مستقل مهارت‌های عمومی؛ ۸ پرسش از مجموعه آزمون کتبی امدادگران سال ۱۳۹۶.',
   questions: [
     {
       'q': 'خونریزی و شوک باعث .......... می‌شود؟',
@@ -473,7 +489,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 38,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
     {
       'q': 'در هنگام بانداژ اندام‌ها بایستی به کدام‌یک از موارد زیر توجه نمود؟',
@@ -485,7 +501,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 39,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
     {
       'q': 'حوادثی که اتفاق می‌افتد ولی منجر به مصدومیت و صدمه نمی‌شود، چه نام دارد؟',
@@ -497,7 +513,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 40,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
     {
       'q': 'گاز طبیعی عمدتاً از کدام نوع و با چه درصدی تشکیل شده است؟',
@@ -509,7 +525,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 2,
       'sourceNo': 41,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
     {
       'q': 'گاز شیرین .......... است.',
@@ -521,7 +537,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 1,
       'sourceNo': 42,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
     {
       'q': 'ویژگی گاز شیرین کدام است؟',
@@ -533,7 +549,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 0,
       'sourceNo': 43,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
     {
       'q': 'مشخصات ماده بودارکننده چه می‌باشد؟',
@@ -545,7 +561,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 3,
       'sourceNo': 44,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
     {
       'q': 'چنانچه بوی گاز در کمتر از ۱ درصد حجمیِ یک محیط بسته استنشاق شود، نشان‌دهنده چیست؟',
@@ -557,7 +573,7 @@ const QuizPack generalSkillsQuizPack = QuizPack(
       ],
       'correct': 1,
       'sourceNo': 45,
-      'sourceYear': 1397,
+      'sourceYear': 1396,
     },
   ],
 );
