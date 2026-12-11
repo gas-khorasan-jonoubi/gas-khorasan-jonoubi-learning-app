@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 120 questions map to the red answer key in the first eleven pages of 1396', () {
+    test('all 133 questions map to the red answer key in the first eleven pages of 1396', () {
       final questions = quizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -42,9 +42,10 @@ void main() {
         3, 1, 1, 0, 1, 2, 0, 3, 3,
         1, 3, 1, 1, 0, 3, 3, 2, 3, 1, 2, 3, 3, 2, 3,
       ];
-      redAnswerIndexes.addAll([2, 0, 0, 0, 2, 0, 2, 0, 1, 0, 1]);\n      expect(questions, hasLength(120));
+      redAnswerIndexes.addAll([2, 0, 0, 0, 2, 0, 2, 0, 1, 0, 1, 3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);
+      redAnswerIndexes.addAll([3, 0, 3, 0, 2, 0, 1, 0, 3, 2, 3, 2, 1]);\n      expect(questions, hasLength(133));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(120, (i) => i + 1));
+          List<int>.generate(133, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -58,12 +59,12 @@ void main() {
       expect(networkEquipmentQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
-    test('contains questions 110 through 120 in the independent gas clearance quiz', () {
+    test('contains questions 110 through 133 in the independent gas clearance quiz', () {
       expect(gasClearanceQuizPack.id, 'gas-clearance-1396');
       expect(gasClearanceQuizPack.title, 'حریم ها');
-      expect(gasClearanceQuizPack.questions, hasLength(11));
+      expect(gasClearanceQuizPack.questions, hasLength(24));
       expect(gasClearanceQuizPack.questions.first['sourceNo'], 110);
-      expect(gasClearanceQuizPack.questions.last['sourceNo'], 120);
+      expect(gasClearanceQuizPack.questions.last['sourceNo'], 133);
       expect(gasClearanceQuizPack.questions.map((q) => q['correct']).toList(),
           [2, 0, 0, 0, 2, 0, 2, 0, 1, 0, 1]);
       expect(gasClearanceQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
