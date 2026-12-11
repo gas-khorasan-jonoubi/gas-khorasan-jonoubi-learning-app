@@ -2601,7 +2601,6 @@ final List<QuizPack> rescueQuizPacks = [
 
 final List<QuizPack> quizPacks = [
   ...rescueQuizPacks,
-  networkEquipmentQuizPack,
   hseQuizPack,
   customerServiceQuizPack,
   receivablesQuizPack,
