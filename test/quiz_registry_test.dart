@@ -26,7 +26,7 @@ void main() {
     });
 
 
-    test('all 258 questions map to the red answer key in the 1396 source', () {
+    test('all 263 questions map to the red answer key in the 1396 source', () {
       final questions = rescueQuizPacks
           .expand((pack) => pack.questions)
           .where((question) => question.containsKey('sourceNo'))
@@ -51,10 +51,11 @@ void main() {
       redAnswerIndexes.addAll([0, 0, 1, 3, 3, 2, 1, 0, 1, 0, 3, 2, 2]);
       redAnswerIndexes.addAll([2, 0, 2, 2, 1, 2, 1, 2, 2]);
       redAnswerIndexes.addAll([1, 1, 0, 0, 0, 0]);
-      redAnswerIndexes.addAll([1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3, 3, 2, 0, 3, 1, 3, 2, 0, 1, 2, 0, 3, 1, 3, 1]);
-      expect(questions, hasLength(258));
+      redAnswerIndexes.addAll([1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3]);
+      redAnswerIndexes.addAll([3, 0, 0, 0, 2]);
+      expect(questions, hasLength(263));
       expect(questions.map((q) => q['sourceNo']).toList(),
-          List<int>.generate(258, (i) => i + 1));
+          List<int>.generate(263, (i) => i + 1));
       expect(questions.every((q) => q['sourceYear'] == 1396), isTrue);
       expect(questions.map((q) => q['correct']).toList(), redAnswerIndexes);
     });
@@ -119,13 +120,24 @@ void main() {
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['sourceNo']).toList(),
           List<int>.generate(49, (i) => i + 210));
       expect(instrumentationCathodicQuizPack.questions.map((q) => q['correct']).toList(),
-          [1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3], 3, 2, 0, 3, 1, 3, 2, 0, 1, 2, 0, 3, 1, 3, 1);
+          [1, 3, 2, 0, 3, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 3, 0, 3, 3, 1, 2, 2, 3, 0, 1, 2, 3, 2, 3, 2, 2, 1, 3, 1, 3, 3]);
       expect(instrumentationCathodicQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
     });
 
+    test('contains questions 259 through 263 in the independent map reading quiz', () {
+      expect(mapReadingQuizPack.id, 'map-reading-1396');
+      expect(mapReadingQuizPack.title, 'نقشه‌خوانی');
+      expect(mapReadingQuizPack.questions, hasLength(5));
+      expect(mapReadingQuizPack.questions.map((q) => q['sourceNo']).toList(),
+          [259, 260, 261, 262, 263]);
+      expect(mapReadingQuizPack.questions.map((q) => q['correct']).toList(),
+          [3, 0, 0, 2, 1]);
+      expect(mapReadingQuizPack.questions.every((q) => q['sourceYear'] == 1396), isTrue);
+    });
+
     test('keeps all 20 existing legacy quizzes registered', () {
-      expect(quizPacks, hasLength(26));
-      expect(quizPacks.skip(6), hasLength(20));
+      expect(quizPacks, hasLength(27));
+      expect(quizPacks.skip(7), hasLength(20));
       expect(quizPacks.skip(6).map((pack) => pack.id).toSet(), hasLength(20));
       expect(quizPacks.skip(6).every((pack) => !pack.id.startsWith('rescue-')), isTrue);
     });
